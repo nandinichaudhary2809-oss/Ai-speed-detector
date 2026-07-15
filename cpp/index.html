@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Speed Detector</title>
+</head>
+<body style="font-family: Arial; text-align:center; margin-top:50px;">
+  <h1>AI Speed Detector</h1>
+  <p>Upload image of vehicle:</p>
+
+  <input type="file" id="file"><br><br>
+  <button onclick="detectSpeed()">Detect Speed</button>
+
+  <h2 id="result">Result will appear here...</h2>
+
+  <script>
+    async function detectSpeed() {
+      let file = document.getElementById('file').files[0];
+      if (!file) {
+        alert('Please upload an image!');
+        return;
+      }
+
+      let form = new FormData();
+      form.append('frame', file);
+
+      document.getElementById('result').innerText = "Detecting...";
+
+      let res = await fetch('/detect', { method: 'POST', body: form });
+      let data = await res.json();
+
+      document.getElementById('result').innerText = 
+        `Vehicle Speed: ${data.speed} ${data.unit}`;
+    }
+  </script>
+</body>
+</html>
